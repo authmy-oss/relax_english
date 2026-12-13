@@ -1,0 +1,3087 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ごゆるり英単語" />
+  <title>ごゆるり英単語 - 中3・高校入試150語</title>
+  <style>
+    :root {
+      --bg-cream: #FFF8E7;
+      --bg-card: #FFFFFF;
+      --brown-dark: #5C3A21;
+      --brown-main: #7B502F;
+      --brown-light: #B88B61;
+      --yellow-main: #F7C948;
+      --yellow-soft: #FFF0B8;
+      --pink-soft: #FFD6DC;
+      --pink-accent: #E87A90;
+      --green-soft: #D7F3DF;
+      --green-accent: #3B9B5E;
+      --border-soft: #E8D5B7;
+      --shadow-soft: 0 6px 16px rgba(92, 58, 33, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-cream);
+      color: var(--brown-dark);
+      font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100dvh;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom) 14px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 0 28px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .app-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--brown-dark);
+      margin: 0;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 6px rgba(92, 58, 33, 0.06);
+      transition: transform 0.1s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-heading {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--brown-main);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Character Area */
+    .chara-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(180deg, #FFFDF7 0%, #FFF5D9 100%);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 13px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .chara-avatar-wrap {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+      border-radius: 20px;
+      background: #FFF;
+      border: 2.5px solid var(--yellow-main);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chara-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .chara-avatar-wrap.bounce {
+      animation: popBounce 0.4s ease;
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.9); }
+      50% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    .speech-bubble {
+      flex: 1;
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--brown-dark);
+      position: relative;
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+      width: 12px;
+      height: 12px;
+      background: #FFFFFF;
+      border-left: 2px solid var(--border-soft);
+      border-bottom: 2px solid var(--border-soft);
+    }
+
+    /* Stats Row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-pill {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 6px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--brown-main);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--brown-dark);
+    }
+
+    /* Level Selector */
+    .level-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .level-chip {
+      background: #FFFDF8;
+      border: 2px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 10px 9px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--brown-dark);
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .level-chip:active {
+      transform: scale(0.97);
+    }
+
+    .level-chip.selected {
+      background: var(--yellow-soft);
+      border-color: #E2B02B;
+      box-shadow: 0 3px 0 #E2B02B;
+    }
+
+    .level-chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--brown-main);
+    }
+
+    .level-chip-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--brown-dark);
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 6px;
+      background: #EFE3CE;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--green-accent);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--yellow-main);
+      color: var(--brown-dark);
+      border: 2px solid #E2B02B;
+      box-shadow: 0 4px 0 #D9A520;
+    }
+
+    .btn-secondary {
+      background: #FFFDF8;
+      color: var(--brown-dark);
+      border: 2px solid var(--border-soft);
+      box-shadow: 0 3px 0 var(--border-soft);
+    }
+
+    .btn-pink {
+      background: var(--pink-soft);
+      color: #8A2D41;
+      border: 2px solid #F2B1BE;
+      box-shadow: 0 4px 0 #E59AA9;
+    }
+
+    .menu-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .selected-scope-banner {
+      background: #FFF8E7;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--brown-main);
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    /* Quiz Progress */
+    .quiz-top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 12px;
+      background: #EFE3CE;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--yellow-main);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--brown-main);
+      min-width: 46px;
+      text-align: right;
+    }
+
+    /* Word Display */
+    .word-card {
+      text-align: center;
+      padding: 18px 14px;
+    }
+
+    .badges-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pos-badge {
+      display: inline-block;
+      background: var(--yellow-soft);
+      color: var(--brown-main);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .lv-badge {
+      display: inline-block;
+      background: #F3E8D7;
+      color: var(--brown-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .word-text {
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--brown-dark);
+      margin: 4px 0 14px;
+      word-break: break-word;
+      line-height: 1.25;
+    }
+
+    .audio-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .audio-btn {
+      background: #FFF8E7;
+      border: 2px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--brown-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .audio-btn:active {
+      background: var(--yellow-soft);
+      transform: scale(0.96);
+    }
+
+    /* Choices */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 2.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: scale(0.98);
+      background: #FFFDF5;
+    }
+
+    .choice-num {
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      background: var(--yellow-soft);
+      color: var(--brown-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green-accent);
+      color: #1F5B35;
+    }
+
+    .choice-btn.correct .choice-num {
+      background: var(--green-accent);
+      color: #FFF;
+    }
+
+    .choice-btn.wrong {
+      background: var(--pink-soft);
+      border-color: var(--pink-accent);
+      color: #8A2D41;
+    }
+
+    .choice-btn.wrong .choice-num {
+      background: var(--pink-accent);
+      color: #FFF;
+    }
+
+    /* Feedback Panel */
+    .feedback-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      background: #FFFDF8;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .feedback-panel.show {
+      display: flex;
+    }
+
+    .example-en {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      margin: 0;
+    }
+
+    .example-ja {
+      font-size: 0.85rem;
+      color: var(--brown-main);
+      margin: 3px 0 0;
+    }
+
+    /* Result Screen */
+    .result-score {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .result-big {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--brown-dark);
+      margin: 6px 0;
+    }
+
+    .snack-reward {
+      display: inline-block;
+      background: var(--yellow-soft);
+      border: 2px solid var(--yellow-main);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .review-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #FFF8E7;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    /* Word List Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-tab {
+      flex-shrink: 0;
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--brown-main);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .filter-tab.active {
+      background: var(--yellow-main);
+      border-color: #E2B02B;
+      color: var(--brown-dark);
+    }
+
+    .wordlist-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wordlist-item {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wordlist-left {
+      flex: 1;
+    }
+
+    .wordlist-en {
+      font-size: 1.04rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .wordlist-ja {
+      font-size: 0.86rem;
+      color: var(--brown-main);
+      margin-top: 2px;
+    }
+
+    .weak-tag {
+      font-size: 0.7rem;
+      background: var(--pink-soft);
+      color: #8A2D41;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .mastered-tag {
+      font-size: 0.7rem;
+      background: var(--green-soft);
+      color: #1F5B35;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    /* Settings Screen */
+    .setting-section-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .privacy-note {
+      background: #FFF8E7;
+      border: 1.5px dashed var(--brown-light);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      line-height: 1.5;
+      color: var(--brown-main);
+      margin-bottom: 14px;
+    }
+
+    .image-slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .image-slot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFDF8;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .slot-preview {
+      width: 62px;
+      height: 62px;
+      border-radius: 14px;
+      border: 2px solid var(--yellow-main);
+      overflow: hidden;
+      background: #FFF;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slot-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slot-info {
+      flex: 1;
+    }
+
+    .slot-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .slot-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--yellow-main);
+      color: var(--brown-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .file-label input[type="file"] {
+      display: none;
+    }
+
+    .reset-img-btn {
+      background: #F5EFE6;
+      border: 1.5px solid var(--border-soft);
+      color: var(--brown-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+    }
+
+    .toggle-switch {
+      width: 48px;
+      height: 26px;
+      accent-color: var(--brown-main);
+      cursor: pointer;
+    }
+
+    .tip-footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--brown-light);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="header">
+      <h1 class="app-title">🧸 ごゆるり英単語</h1>
+      <button id="openSettingsBtn" class="icon-btn" type="button">⚙️ きせかえ</button>
+    </header>
+
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="screen-home" class="screen active">
+      <div class="chara-box">
+        <div class="chara-avatar-wrap" id="homeCharaWrap"></div>
+        <div class="speech-bubble" id="homeMessage">
+          きょうも むりせず ごゆるりと やってみよっか〜 🥞
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-pill">
+          <div class="stat-label">おやつ</div>
+          <div class="stat-value">🥞 <span id="statSnacks">0</span></div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">れんぞく</div>
+          <div class="stat-value">🌟 <span id="statStreak">0</span>日</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">おぼえた</div>
+          <div class="stat-value">✨ <span id="statMastered">0</span>/150</div>
+        </div>
+      </div>
+
+      <!-- Level / Scope Selector -->
+      <div class="card">
+        <div class="section-heading">
+          <span>🎯 べんきょう範囲（レベル）をえらぶ</span>
+        </div>
+        <div class="level-grid" id="levelGrid"></div>
+      </div>
+
+      <!-- Start Quiz Buttons -->
+      <div class="card menu-stack">
+        <div class="selected-scope-banner" id="selectedScopeBanner">
+          えらんでいる範囲：Lv.1 きそ固め（30ご）
+        </div>
+        <button id="start5Btn" class="btn btn-primary" type="button">
+          🍯 5もん チャレンジ（おすすめ）
+        </button>
+        <button id="start10Btn" class="btn btn-secondary" type="button">
+          📚 10もん チャレンジ
+        </button>
+        <button id="startWeakBtn" class="btn btn-pink" type="button">
+          🎀 にがてを ふくしゅう（<span id="weakCountBadge">0</span>ご）
+        </button>
+        <button id="openWordListBtn" class="btn btn-secondary" type="button">
+          📖 たんご一覧を見る（全150ご）
+        </button>
+      </div>
+
+      <div class="tip-footer">
+        ※ 音声が出ないときは、iPhone側面の消音モードをオフにしてね
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-top-bar">
+        <button id="quitQuizBtn" class="icon-btn" type="button">← もどる</button>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">1 / 5</div>
+      </div>
+
+      <div class="chara-box">
+        <div class="chara-avatar-wrap" id="quizCharaWrap"></div>
+        <div class="speech-bubble" id="quizMessage">
+          この たんごの いみ、わかるかな〜？
+        </div>
+      </div>
+
+      <div class="card word-card">
+        <div class="badges-row">
+          <span class="lv-badge" id="wordLevelBadge">Lv.1 きそ固め</span>
+          <span class="pos-badge" id="wordPos">動詞</span>
+        </div>
+        <div class="word-text" id="wordText">experience</div>
+        <div class="audio-controls">
+          <button id="speakNormalBtn" class="audio-btn" type="button">🔊 きく</button>
+          <button id="speakSlowBtn" class="audio-btn" type="button">🐢 ゆっくり</button>
+        </div>
+      </div>
+
+      <div class="choices-list" id="choicesList"></div>
+
+      <div class="feedback-panel" id="feedbackPanel">
+        <div>
+          <p class="example-en" id="exampleEn"></p>
+          <p class="example-ja" id="exampleJa"></p>
+        </div>
+        <button id="nextQuestionBtn" class="btn btn-primary" type="button">
+          つぎへ ▶
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== RESULT SCREEN ==================== -->
+    <section id="screen-result" class="screen">
+      <div class="chara-box">
+        <div class="chara-avatar-wrap" id="resultCharaWrap"></div>
+        <div class="speech-bubble" id="resultMessage">
+          おつかれさま〜！きょうの ごほうび だよ 🥞
+        </div>
+      </div>
+
+      <div class="card result-score">
+        <div class="stat-label" id="resultScopeLabel">こんかいの けっか</div>
+        <div class="result-big" id="resultScoreText">5 / 5</div>
+        <div class="snack-reward" id="resultRewardText">🥞 ホットケーキを 1こ ゲット！</div>
+
+        <div id="resultMistakesArea" style="display:none; margin-top:16px; text-align:left;">
+          <div class="stat-label" style="margin-bottom:6px;">🎀 にがて帳にいれた たんご</div>
+          <div class="review-list" id="resultMistakesList"></div>
+        </div>
+      </div>
+
+      <div class="menu-stack">
+        <button id="retryBtn" class="btn btn-primary" type="button">🍯 もういちど チャレンジ</button>
+        <button id="backHomeFromResultBtn" class="btn btn-secondary" type="button">🏠 ホームにもどる</button>
+      </div>
+    </section>
+
+    <!-- ==================== WORD LIST SCREEN ==================== -->
+    <section id="screen-wordlist" class="screen">
+      <div class="quiz-top-bar">
+        <button id="backHomeFromListBtn" class="icon-btn" type="button">← もどる</button>
+        <div style="font-weight:800; font-size:0.95rem;">📖 たんご一覧（タップで発音）</div>
+      </div>
+      <div class="filter-tabs" id="wordListFilterTabs"></div>
+      <div class="wordlist-container" id="wordListContainer"></div>
+    </section>
+
+    <!-- ==================== SETTINGS SCREEN ==================== -->
+    <section id="screen-settings" class="screen">
+      <div class="quiz-top-bar">
+        <button id="backHomeFromSettingsBtn" class="icon-btn" type="button">← もどる</button>
+        <div style="font-weight:800; font-size:0.95rem;">⚙️ きせかえ・せってい</div>
+      </div>
+
+      <div class="card">
+        <h2 class="setting-section-title">🖼️ おきにいり画像の きせかえ</h2>
+        <div class="privacy-note">
+          iPhoneの「写真」から好きなリラックマ画像を選べます。<br>
+          選んだ画像は<strong>このiPhoneの中（IndexedDB）だけに保存</strong>され、インターネット上には一切アップロードされません。
+        </div>
+
+        <div class="image-slot-list">
+          <div class="image-slot">
+            <div class="slot-preview" id="preview-normal"></div>
+            <div class="slot-info">
+              <div class="slot-title">通常時（ホーム・問題表示）</div>
+              <div class="slot-actions">
+                <label class="file-label">
+                  📷 写真をえらぶ
+                  <input type="file" accept="image/*" data-slot="normal" />
+                </label>
+                <button type="button" class="reset-img-btn" data-reset="normal">もどす</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="image-slot">
+            <div class="slot-preview" id="preview-correct"></div>
+            <div class="slot-info">
+              <div class="slot-title">正解したとき</div>
+              <div class="slot-actions">
+                <label class="file-label">
+                  📷 写真をえらぶ
+                  <input type="file" accept="image/*" data-slot="correct" />
+                </label>
+                <button type="button" class="reset-img-btn" data-reset="correct">もどす</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="image-slot">
+            <div class="slot-preview" id="preview-wrong"></div>
+            <div class="slot-info">
+              <div class="slot-title">まちがえたとき</div>
+              <div class="slot-actions">
+                <label class="file-label">
+                  📷 写真をえらぶ
+                  <input type="file" accept="image/*" data-slot="wrong" />
+                </label>
+                <button type="button" class="reset-img-btn" data-reset="wrong">もどす</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="setting-section-title">🔊 おんせい・データ設定</h2>
+        <div class="toggle-row">
+          <div>
+            <div style="font-weight:800; font-size:0.92rem;">問題が出たら自動で読み上げる</div>
+            <div style="font-size:0.76rem; color:var(--brown-main);">「つぎへ」を押したときに英語が流れます</div>
+          </div>
+          <input id="autoSpeakToggle" class="toggle-switch" type="checkbox" checked />
+        </div>
+        <hr style="border:none; border-top:1.5px solid var(--border-soft); margin:12px 0;" />
+        <button id="resetProgressBtn" class="btn btn-secondary" type="button" style="color:#A04050;">
+          🗑️ 学習きろく（おやつ・にがて帳・おぼえた）をリセット
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. レベル定義 ＆ 中3・高校入試 必須英単語・熟語データ（全150語）
+       ============================================================ */
+    const LEVELS = [
+      { id: "1",   badge: "Lv.1", title: "きそ固め（中1〜2）",  short: "Lv.1 きそ" },
+      { id: "2",   badge: "Lv.2", title: "中3 必須動詞",        short: "Lv.2 動詞" },
+      { id: "3",   badge: "Lv.3", title: "中3 必須名詞",        short: "Lv.3 名詞" },
+      { id: "4",   badge: "Lv.4", title: "形容詞・副詞",        short: "Lv.4 形容・副" },
+      { id: "5",   badge: "Lv.5", title: "入試よく出る熟語",    short: "Lv.5 熟語" },
+      { id: "all", badge: "ぜんぶ", title: "全範囲ミックス",    short: "ぜんぶ" }
+    ];
+
+    const WORDS = [
+  {
+    "id": 1,
+    "level": 1,
+    "en": "always",
+    "pos": "副詞",
+    "ja": "いつも",
+    "exEn": "She always smiles.",
+    "exJa": "彼女はいつも笑顔です。"
+  },
+  {
+    "id": 2,
+    "level": 1,
+    "en": "usually",
+    "pos": "副詞",
+    "ja": "たいてい、ふつうは",
+    "exEn": "I usually get up at seven.",
+    "exJa": "私はたいてい7時に起きます。"
+  },
+  {
+    "id": 3,
+    "level": 1,
+    "en": "sometimes",
+    "pos": "副詞",
+    "ja": "ときどき",
+    "exEn": "Sometimes I cook dinner.",
+    "exJa": "ときどき夕食を作ります。"
+  },
+  {
+    "id": 4,
+    "level": 1,
+    "en": "never",
+    "pos": "副詞",
+    "ja": "けっして〜ない",
+    "exEn": "I have never been to Hokkaido.",
+    "exJa": "私は北海道に行ったことが一度もありません。"
+  },
+  {
+    "id": 5,
+    "level": 1,
+    "en": "already",
+    "pos": "副詞",
+    "ja": "すでに、もう",
+    "exEn": "I have already finished my homework.",
+    "exJa": "私はもう宿題を終えました。"
+  },
+  {
+    "id": 6,
+    "level": 1,
+    "en": "still",
+    "pos": "副詞",
+    "ja": "まだ、いまでも",
+    "exEn": "It is still raining outside.",
+    "exJa": "外はまだ雨が降っています。"
+  },
+  {
+    "id": 7,
+    "level": 1,
+    "en": "together",
+    "pos": "副詞",
+    "ja": "いっしょに",
+    "exEn": "Let's study English together.",
+    "exJa": "いっしょに英語を勉強しましょう。"
+  },
+  {
+    "id": 8,
+    "level": 1,
+    "en": "between",
+    "pos": "前置詞",
+    "ja": "〜の間に",
+    "exEn": "The cafe is between the bank and the park.",
+    "exJa": "そのカフェは銀行と公園の間にあります。"
+  },
+  {
+    "id": 9,
+    "level": 1,
+    "en": "during",
+    "pos": "前置詞",
+    "ja": "〜の間ずっと",
+    "exEn": "I visited Nara during the vacation.",
+    "exJa": "休暇の間、奈良を訪れました。"
+  },
+  {
+    "id": 10,
+    "level": 1,
+    "en": "without",
+    "pos": "前置詞",
+    "ja": "〜なしで",
+    "exEn": "I drink coffee without sugar.",
+    "exJa": "私は砂糖なしでコーヒーを飲みます。"
+  },
+  {
+    "id": 11,
+    "level": 1,
+    "en": "because",
+    "pos": "接続詞",
+    "ja": "なぜなら〜だから",
+    "exEn": "I stayed home because it rained.",
+    "exJa": "雨が降ったので家にいました。"
+  },
+  {
+    "id": 12,
+    "level": 1,
+    "en": "before",
+    "pos": "接続詞",
+    "ja": "〜の前に",
+    "exEn": "Wash your hands before dinner.",
+    "exJa": "夕食の前に手を洗いなさい。"
+  },
+  {
+    "id": 13,
+    "level": 1,
+    "en": "after",
+    "pos": "接続詞",
+    "ja": "〜のあとで",
+    "exEn": "Let's play after school.",
+    "exJa": "放課後に遊びましょう。"
+  },
+  {
+    "id": 14,
+    "level": 1,
+    "en": "change",
+    "pos": "動詞",
+    "ja": "変える、変わる",
+    "exEn": "We can change our future.",
+    "exJa": "私たちは未来を変えることができます。"
+  },
+  {
+    "id": 15,
+    "level": 1,
+    "en": "choose",
+    "pos": "動詞",
+    "ja": "選ぶ",
+    "exEn": "Please choose your favorite color.",
+    "exJa": "好きな色を選んでください。"
+  },
+  {
+    "id": 16,
+    "level": 1,
+    "en": "forget",
+    "pos": "動詞",
+    "ja": "忘れる",
+    "exEn": "Don't forget your umbrella.",
+    "exJa": "傘を忘れないでね。"
+  },
+  {
+    "id": 17,
+    "level": 1,
+    "en": "remember",
+    "pos": "動詞",
+    "ja": "覚えている",
+    "exEn": "I remember his name.",
+    "exJa": "私は彼の名前を覚えています。"
+  },
+  {
+    "id": 18,
+    "level": 1,
+    "en": "learn",
+    "pos": "動詞",
+    "ja": "学ぶ、習う",
+    "exEn": "I want to learn how to bake.",
+    "exJa": "お菓子の焼き方を学びたいです。"
+  },
+  {
+    "id": 19,
+    "level": 1,
+    "en": "visit",
+    "pos": "動詞",
+    "ja": "訪れる、訪問する",
+    "exEn": "Many tourists visit Kyoto.",
+    "exJa": "多くの観光客が京都を訪れます。"
+  },
+  {
+    "id": 20,
+    "level": 1,
+    "en": "enjoy",
+    "pos": "動詞",
+    "ja": "楽しむ",
+    "exEn": "I enjoy listening to music.",
+    "exJa": "私は音楽を聴くことを楽しみます。"
+  },
+  {
+    "id": 21,
+    "level": 1,
+    "en": "finish",
+    "pos": "動詞",
+    "ja": "終える、終わる",
+    "exEn": "She finished reading the book.",
+    "exJa": "彼女はその本を読み終えました。"
+  },
+  {
+    "id": 22,
+    "level": 1,
+    "en": "bring",
+    "pos": "動詞",
+    "ja": "持ってくる",
+    "exEn": "Please bring your notebook tomorrow.",
+    "exJa": "明日ノートを持ってきてください。"
+  },
+  {
+    "id": 23,
+    "level": 1,
+    "en": "become",
+    "pos": "動詞",
+    "ja": "〜になる",
+    "exEn": "He became a great chef.",
+    "exJa": "彼は立派なシェフになりました。"
+  },
+  {
+    "id": 24,
+    "level": 1,
+    "en": "important",
+    "pos": "形容詞",
+    "ja": "重要な、大切な",
+    "exEn": "Sleep is very important.",
+    "exJa": "睡眠はとても大切です。"
+  },
+  {
+    "id": 25,
+    "level": 1,
+    "en": "different",
+    "pos": "形容詞",
+    "ja": "違った、異なる",
+    "exEn": "We have different ideas.",
+    "exJa": "私たちは違う考えを持っています。"
+  },
+  {
+    "id": 26,
+    "level": 1,
+    "en": "difficult",
+    "pos": "形容詞",
+    "ja": "難しい",
+    "exEn": "Math is difficult for me.",
+    "exJa": "数学は私にとって難しいです。"
+  },
+  {
+    "id": 27,
+    "level": 1,
+    "en": "popular",
+    "pos": "形容詞",
+    "ja": "人気のある",
+    "exEn": "This song is popular among students.",
+    "exJa": "この曲は生徒たちの間で人気があります。"
+  },
+  {
+    "id": 28,
+    "level": 1,
+    "en": "famous",
+    "pos": "形容詞",
+    "ja": "有名な",
+    "exEn": "This town is famous for its apples.",
+    "exJa": "この町はりんごで有名です。"
+  },
+  {
+    "id": 29,
+    "level": 1,
+    "en": "favorite",
+    "pos": "形容詞",
+    "ja": "いちばん好きな",
+    "exEn": "Pancakes are my favorite food.",
+    "exJa": "ホットケーキは私の一番好きな食べ物です。"
+  },
+  {
+    "id": 30,
+    "level": 1,
+    "en": "careful",
+    "pos": "形容詞",
+    "ja": "注意深い、気をつけて",
+    "exEn": "Be careful when you cross the street.",
+    "exJa": "道を渡るときは気をつけて。"
+  },
+  {
+    "id": 31,
+    "level": 2,
+    "en": "decide",
+    "pos": "動詞",
+    "ja": "決める、決心する",
+    "exEn": "She decided to study abroad.",
+    "exJa": "彼女は留学することを決めました。"
+  },
+  {
+    "id": 32,
+    "level": 2,
+    "en": "believe",
+    "pos": "動詞",
+    "ja": "信じる",
+    "exEn": "I believe you can do it.",
+    "exJa": "あなたならできると信じています。"
+  },
+  {
+    "id": 33,
+    "level": 2,
+    "en": "continue",
+    "pos": "動詞",
+    "ja": "続ける、続く",
+    "exEn": "Let's continue our practice.",
+    "exJa": "練習を続けましょう。"
+  },
+  {
+    "id": 34,
+    "level": 2,
+    "en": "protect",
+    "pos": "動詞",
+    "ja": "守る、保護する",
+    "exEn": "We must protect the earth.",
+    "exJa": "私たちは地球を守らなければなりません。"
+  },
+  {
+    "id": 35,
+    "level": 2,
+    "en": "discover",
+    "pos": "動詞",
+    "ja": "発見する",
+    "exEn": "He discovered a new star.",
+    "exJa": "彼は新しい星を発見しました。"
+  },
+  {
+    "id": 36,
+    "level": 2,
+    "en": "understand",
+    "pos": "動詞",
+    "ja": "理解する、わかる",
+    "exEn": "I can understand English a little.",
+    "exJa": "私は少し英語がわかります。"
+  },
+  {
+    "id": 37,
+    "level": 2,
+    "en": "explain",
+    "pos": "動詞",
+    "ja": "説明する",
+    "exEn": "Please explain the rule to me.",
+    "exJa": "私にそのルールを説明してください。"
+  },
+  {
+    "id": 38,
+    "level": 2,
+    "en": "introduce",
+    "pos": "動詞",
+    "ja": "紹介する",
+    "exEn": "Let me introduce my best friend.",
+    "exJa": "私の親友を紹介させてください。"
+  },
+  {
+    "id": 39,
+    "level": 2,
+    "en": "invite",
+    "pos": "動詞",
+    "ja": "招待する",
+    "exEn": "She invited me to her birthday party.",
+    "exJa": "彼女は私を誕生日パーティーに招待しました。"
+  },
+  {
+    "id": 40,
+    "level": 2,
+    "en": "prepare",
+    "pos": "動詞",
+    "ja": "準備する",
+    "exEn": "We are preparing for the school festival.",
+    "exJa": "私たちは文化祭の準備をしています。"
+  },
+  {
+    "id": 41,
+    "level": 2,
+    "en": "promise",
+    "pos": "動詞",
+    "ja": "約束する",
+    "exEn": "I promise to call you tonight.",
+    "exJa": "今夜あなたに電話すると約束します。"
+  },
+  {
+    "id": 42,
+    "level": 2,
+    "en": "receive",
+    "pos": "動詞",
+    "ja": "受け取る",
+    "exEn": "I received a letter from my cousin.",
+    "exJa": "いとこから手紙を受け取りました。"
+  },
+  {
+    "id": 43,
+    "level": 2,
+    "en": "share",
+    "pos": "動詞",
+    "ja": "共有する、分け合う",
+    "exEn": "Let's share this cake.",
+    "exJa": "このケーキを分け合いましょう。"
+  },
+  {
+    "id": 44,
+    "level": 2,
+    "en": "solve",
+    "pos": "動詞",
+    "ja": "解決する、解く",
+    "exEn": "Can you solve this math problem?",
+    "exJa": "この数学の問題を解けますか？"
+  },
+  {
+    "id": 45,
+    "level": 2,
+    "en": "support",
+    "pos": "動詞",
+    "ja": "支える、応援する",
+    "exEn": "My family always supports me.",
+    "exJa": "家族はいつも私を支えてくれます。"
+  },
+  {
+    "id": 46,
+    "level": 2,
+    "en": "imagine",
+    "pos": "動詞",
+    "ja": "想像する",
+    "exEn": "Imagine a world without war.",
+    "exJa": "戦争のない世界を想像してみて。"
+  },
+  {
+    "id": 47,
+    "level": 2,
+    "en": "improve",
+    "pos": "動詞",
+    "ja": "上達させる、改善する",
+    "exEn": "I want to improve my English.",
+    "exJa": "英語を上達させたいです。"
+  },
+  {
+    "id": 48,
+    "level": 2,
+    "en": "create",
+    "pos": "動詞",
+    "ja": "作り出す、創造する",
+    "exEn": "She created a cute character.",
+    "exJa": "彼女はかわいいキャラクターを作りました。"
+  },
+  {
+    "id": 49,
+    "level": 2,
+    "en": "produce",
+    "pos": "動詞",
+    "ja": "生産する、生み出す",
+    "exEn": "This factory produces electric cars.",
+    "exJa": "この工場は電気自動車を生産しています。"
+  },
+  {
+    "id": 50,
+    "level": 2,
+    "en": "reduce",
+    "pos": "動詞",
+    "ja": "減らす",
+    "exEn": "We should reduce plastic waste.",
+    "exJa": "プラスチックごみを減らすべきです。"
+  },
+  {
+    "id": 51,
+    "level": 2,
+    "en": "reuse",
+    "pos": "動詞",
+    "ja": "再利用する",
+    "exEn": "Let's reuse shopping bags.",
+    "exJa": "買い物袋を再利用しましょう。"
+  },
+  {
+    "id": 52,
+    "level": 2,
+    "en": "save",
+    "pos": "動詞",
+    "ja": "救う、節約する",
+    "exEn": "Turn off the light to save energy.",
+    "exJa": "省エネのために電気を消しましょう。"
+  },
+  {
+    "id": 53,
+    "level": 2,
+    "en": "realize",
+    "pos": "動詞",
+    "ja": "気づく、実現する",
+    "exEn": "I realized how kind he was.",
+    "exJa": "彼がどれほど親切か気づきました。"
+  },
+  {
+    "id": 54,
+    "level": 2,
+    "en": "agree",
+    "pos": "動詞",
+    "ja": "賛成する、同意する",
+    "exEn": "I agree with your opinion.",
+    "exJa": "あなたの意見に賛成です。"
+  },
+  {
+    "id": 55,
+    "level": 2,
+    "en": "allow",
+    "pos": "動詞",
+    "ja": "許す、可能にする",
+    "exEn": "This app allows you to study easily.",
+    "exJa": "このアプリで簡単に勉強できます。"
+  },
+  {
+    "id": 56,
+    "level": 2,
+    "en": "encourage",
+    "pos": "動詞",
+    "ja": "励ます、勇気づける",
+    "exEn": "Her words encouraged me a lot.",
+    "exJa": "彼女の言葉が私をとても励ましてくれました。"
+  },
+  {
+    "id": 57,
+    "level": 2,
+    "en": "express",
+    "pos": "動詞",
+    "ja": "表現する",
+    "exEn": "It is hard to express my feelings.",
+    "exJa": "自分の気持ちを表現するのは難しいです。"
+  },
+  {
+    "id": 58,
+    "level": 2,
+    "en": "notice",
+    "pos": "動詞",
+    "ja": "気づく",
+    "exEn": "Did you notice the small sign?",
+    "exJa": "その小さな看板に気づきましたか？"
+  },
+  {
+    "id": 59,
+    "level": 2,
+    "en": "prefer",
+    "pos": "動詞",
+    "ja": "〜の方を好む",
+    "exEn": "I prefer tea to coffee.",
+    "exJa": "私はコーヒーより紅茶が好きです。"
+  },
+  {
+    "id": 60,
+    "level": 2,
+    "en": "succeed",
+    "pos": "動詞",
+    "ja": "成功する",
+    "exEn": "Keep trying, and you will succeed.",
+    "exJa": "挑戦し続ければ、きっと成功するよ。"
+  },
+  {
+    "id": 61,
+    "level": 3,
+    "en": "experience",
+    "pos": "名詞",
+    "ja": "経験",
+    "exEn": "It was a great experience for me.",
+    "exJa": "それは私にとって素晴らしい経験でした。"
+  },
+  {
+    "id": 62,
+    "level": 3,
+    "en": "future",
+    "pos": "名詞",
+    "ja": "未来、将来",
+    "exEn": "What is your dream for the future?",
+    "exJa": "将来の夢は何ですか？"
+  },
+  {
+    "id": 63,
+    "level": 3,
+    "en": "culture",
+    "pos": "名詞",
+    "ja": "文化",
+    "exEn": "I am interested in Japanese culture.",
+    "exJa": "私は日本の文化に興味があります。"
+  },
+  {
+    "id": 64,
+    "level": 3,
+    "en": "nature",
+    "pos": "名詞",
+    "ja": "自然",
+    "exEn": "We should enjoy nature.",
+    "exJa": "私たちは自然を楽しむべきです。"
+  },
+  {
+    "id": 65,
+    "level": 3,
+    "en": "environment",
+    "pos": "名詞",
+    "ja": "環境",
+    "exEn": "We need to think about the environment.",
+    "exJa": "環境について考える必要があります。"
+  },
+  {
+    "id": 66,
+    "level": 3,
+    "en": "information",
+    "pos": "名詞",
+    "ja": "情報",
+    "exEn": "You can find useful information online.",
+    "exJa": "ネットで役立つ情報を見つけられます。"
+  },
+  {
+    "id": 67,
+    "level": 3,
+    "en": "knowledge",
+    "pos": "名詞",
+    "ja": "知識",
+    "exEn": "Reading gives us a lot of knowledge.",
+    "exJa": "読書は私たちに多くの知識を与えてくれます。"
+  },
+  {
+    "id": 68,
+    "level": 3,
+    "en": "language",
+    "pos": "名詞",
+    "ja": "言語、ことば",
+    "exEn": "English is an international language.",
+    "exJa": "英語は国際的な言語です。"
+  },
+  {
+    "id": 69,
+    "level": 3,
+    "en": "message",
+    "pos": "名詞",
+    "ja": "伝言、メッセージ",
+    "exEn": "I sent a message to my friend.",
+    "exJa": "友だちにメッセージを送りました。"
+  },
+  {
+    "id": 70,
+    "level": 3,
+    "en": "opinion",
+    "pos": "名詞",
+    "ja": "意見",
+    "exEn": "Please tell me your opinion.",
+    "exJa": "あなたの意見を教えてください。"
+  },
+  {
+    "id": 71,
+    "level": 3,
+    "en": "problem",
+    "pos": "名詞",
+    "ja": "問題",
+    "exEn": "We worked together to solve the problem.",
+    "exJa": "問題を解決するために協力しました。"
+  },
+  {
+    "id": 72,
+    "level": 3,
+    "en": "reason",
+    "pos": "名詞",
+    "ja": "理由",
+    "exEn": "Tell me the reason why you like it.",
+    "exJa": "それが好きな理由を教えて。"
+  },
+  {
+    "id": 73,
+    "level": 3,
+    "en": "result",
+    "pos": "名詞",
+    "ja": "結果",
+    "exEn": "I was happy with the test result.",
+    "exJa": "テストの結果に満足しました。"
+  },
+  {
+    "id": 74,
+    "level": 3,
+    "en": "society",
+    "pos": "名詞",
+    "ja": "社会",
+    "exEn": "Technology has changed our society.",
+    "exJa": "技術は私たちの社会を変えました。"
+  },
+  {
+    "id": 75,
+    "level": 3,
+    "en": "tradition",
+    "pos": "名詞",
+    "ja": "伝統",
+    "exEn": "Kyoto has many old traditions.",
+    "exJa": "京都には多くの古い伝統があります。"
+  },
+  {
+    "id": 76,
+    "level": 3,
+    "en": "volunteer",
+    "pos": "名詞",
+    "ja": "ボランティア",
+    "exEn": "She worked as a volunteer at the event.",
+    "exJa": "彼女はそのイベントでボランティアをしました。"
+  },
+  {
+    "id": 77,
+    "level": 3,
+    "en": "chance",
+    "pos": "名詞",
+    "ja": "機会、チャンス",
+    "exEn": "I had a chance to talk with him.",
+    "exJa": "彼と話す機会がありました。"
+  },
+  {
+    "id": 78,
+    "level": 3,
+    "en": "effort",
+    "pos": "名詞",
+    "ja": "努力",
+    "exEn": "Your effort will pay off.",
+    "exJa": "あなたの努力はきっと実を結びます。"
+  },
+  {
+    "id": 79,
+    "level": 3,
+    "en": "energy",
+    "pos": "名詞",
+    "ja": "エネルギー、元気",
+    "exEn": "Solar energy is clean and useful.",
+    "exJa": "太陽エネルギーはきれいで役立ちます。"
+  },
+  {
+    "id": 80,
+    "level": 3,
+    "en": "peace",
+    "pos": "名詞",
+    "ja": "平和",
+    "exEn": "Everyone wishes for world peace.",
+    "exJa": "誰もが世界平和を願っています。"
+  },
+  {
+    "id": 81,
+    "level": 3,
+    "en": "population",
+    "pos": "名詞",
+    "ja": "人口",
+    "exEn": "The population of this city is growing.",
+    "exJa": "この市の人口は増えています。"
+  },
+  {
+    "id": 82,
+    "level": 3,
+    "en": "purpose",
+    "pos": "名詞",
+    "ja": "目的",
+    "exEn": "What is the purpose of your trip?",
+    "exJa": "あなたの旅行の目的は何ですか？"
+  },
+  {
+    "id": 83,
+    "level": 3,
+    "en": "relationship",
+    "pos": "名詞",
+    "ja": "関係、つながり",
+    "exEn": "We have a good relationship.",
+    "exJa": "私たちは良い関係です。"
+  },
+  {
+    "id": 84,
+    "level": 3,
+    "en": "science",
+    "pos": "名詞",
+    "ja": "科学、理科",
+    "exEn": "Science helps us understand the world.",
+    "exJa": "科学は世界を理解する助けになります。"
+  },
+  {
+    "id": 85,
+    "level": 3,
+    "en": "technology",
+    "pos": "名詞",
+    "ja": "科学技術",
+    "exEn": "AI is a rapidly growing technology.",
+    "exJa": "AIは急速に発展している技術です。"
+  },
+  {
+    "id": 86,
+    "level": 3,
+    "en": "value",
+    "pos": "名詞",
+    "ja": "価値",
+    "exEn": "I learned the value of friendship.",
+    "exJa": "友情の価値を学びました。"
+  },
+  {
+    "id": 87,
+    "level": 3,
+    "en": "advantage",
+    "pos": "名詞",
+    "ja": "利点、長所",
+    "exEn": "This plan has many advantages.",
+    "exJa": "この計画には多くの利点があります。"
+  },
+  {
+    "id": 88,
+    "level": 3,
+    "en": "community",
+    "pos": "名詞",
+    "ja": "地域社会",
+    "exEn": "We help each other in our community.",
+    "exJa": "地域社会で互いに助け合っています。"
+  },
+  {
+    "id": 89,
+    "level": 3,
+    "en": "courage",
+    "pos": "名詞",
+    "ja": "勇気",
+    "exEn": "It takes courage to try new things.",
+    "exJa": "新しいことに挑戦するには勇気がいります。"
+  },
+  {
+    "id": 90,
+    "level": 3,
+    "en": "memory",
+    "pos": "名詞",
+    "ja": "思い出、記憶",
+    "exEn": "The school trip is a wonderful memory.",
+    "exJa": "修学旅行は素敵な思い出です。"
+  },
+  {
+    "id": 91,
+    "level": 4,
+    "en": "necessary",
+    "pos": "形容詞",
+    "ja": "必要な",
+    "exEn": "Water is necessary for all life.",
+    "exJa": "水はすべての命に必要です。"
+  },
+  {
+    "id": 92,
+    "level": 4,
+    "en": "possible",
+    "pos": "形容詞",
+    "ja": "可能な",
+    "exEn": "Everything is possible if you try.",
+    "exJa": "やってみれば何でも可能です。"
+  },
+  {
+    "id": 93,
+    "level": 4,
+    "en": "impossible",
+    "pos": "形容詞",
+    "ja": "不可能な",
+    "exEn": "Nothing is impossible.",
+    "exJa": "不可能なことはありません。"
+  },
+  {
+    "id": 94,
+    "level": 4,
+    "en": "useful",
+    "pos": "形容詞",
+    "ja": "役に立つ、便利な",
+    "exEn": "This dictionary is very useful.",
+    "exJa": "この辞書はとても役に立ちます。"
+  },
+  {
+    "id": 95,
+    "level": 4,
+    "en": "convenient",
+    "pos": "形容詞",
+    "ja": "便利な",
+    "exEn": "Trains are very convenient in Japan.",
+    "exJa": "日本の電車はとても便利です。"
+  },
+  {
+    "id": 96,
+    "level": 4,
+    "en": "comfortable",
+    "pos": "形容詞",
+    "ja": "快適な、心地よい",
+    "exEn": "This sofa is so comfortable.",
+    "exJa": "このソファはとても心地よいです。"
+  },
+  {
+    "id": 97,
+    "level": 4,
+    "en": "international",
+    "pos": "形容詞",
+    "ja": "国際的な",
+    "exEn": "She wants an international job.",
+    "exJa": "彼女は国際的な仕事を望んでいます。"
+  },
+  {
+    "id": 98,
+    "level": 4,
+    "en": "traditional",
+    "pos": "形容詞",
+    "ja": "伝統的な",
+    "exEn": "Matcha is a traditional Japanese drink.",
+    "exJa": "抹茶は日本の伝統的な飲み物です。"
+  },
+  {
+    "id": 99,
+    "level": 4,
+    "en": "natural",
+    "pos": "形容詞",
+    "ja": "自然の、当然の",
+    "exEn": "It is natural to feel nervous.",
+    "exJa": "緊張するのは自然なことです。"
+  },
+  {
+    "id": 100,
+    "level": 4,
+    "en": "serious",
+    "pos": "形容詞",
+    "ja": "深刻な、真剣な",
+    "exEn": "Global warming is a serious problem.",
+    "exJa": "地球温暖化は深刻な問題です。"
+  },
+  {
+    "id": 101,
+    "level": 4,
+    "en": "similar",
+    "pos": "形容詞",
+    "ja": "似ている",
+    "exEn": "Your bag is similar to mine.",
+    "exJa": "あなたのかばんは私のと似ています。"
+  },
+  {
+    "id": 102,
+    "level": 4,
+    "en": "common",
+    "pos": "形容詞",
+    "ja": "共通の、よくある",
+    "exEn": "We have a common hobby.",
+    "exJa": "私たちには共通の趣味があります。"
+  },
+  {
+    "id": 103,
+    "level": 4,
+    "en": "local",
+    "pos": "形容詞",
+    "ja": "地元の、地域の",
+    "exEn": "We bought local vegetables.",
+    "exJa": "地元の野菜を買いました。"
+  },
+  {
+    "id": 104,
+    "level": 4,
+    "en": "modern",
+    "pos": "形容詞",
+    "ja": "現代の、近代的な",
+    "exEn": "Tokyo has many modern buildings.",
+    "exJa": "東京には近代的な建物が多いです。"
+  },
+  {
+    "id": 105,
+    "level": 4,
+    "en": "foreign",
+    "pos": "形容詞",
+    "ja": "外国の",
+    "exEn": "Learning a foreign language is fun.",
+    "exJa": "外国語を学ぶのは楽しいです。"
+  },
+  {
+    "id": 106,
+    "level": 4,
+    "en": "proud",
+    "pos": "形容詞",
+    "ja": "誇りに思う",
+    "exEn": "I am proud of my team.",
+    "exJa": "自分のチームを誇りに思います。"
+  },
+  {
+    "id": 107,
+    "level": 4,
+    "en": "surprised",
+    "pos": "形容詞",
+    "ja": "驚いた",
+    "exEn": "I was surprised to hear the news.",
+    "exJa": "そのニュースを聞いて驚きました。"
+  },
+  {
+    "id": 108,
+    "level": 4,
+    "en": "excited",
+    "pos": "形容詞",
+    "ja": "わくわくした",
+    "exEn": "We are excited about the trip.",
+    "exJa": "私たちは旅行にわくわくしています。"
+  },
+  {
+    "id": 109,
+    "level": 4,
+    "en": "actually",
+    "pos": "副詞",
+    "ja": "実は、本当に",
+    "exEn": "Actually, I like pancakes.",
+    "exJa": "実は、私はホットケーキが好きです。"
+  },
+  {
+    "id": 110,
+    "level": 4,
+    "en": "however",
+    "pos": "副詞",
+    "ja": "しかしながら",
+    "exEn": "It rained. However, we had fun.",
+    "exJa": "雨が降った。しかし、私たちは楽しんだ。"
+  },
+  {
+    "id": 111,
+    "level": 4,
+    "en": "probably",
+    "pos": "副詞",
+    "ja": "たぶん、おそらく",
+    "exEn": "It will probably be sunny tomorrow.",
+    "exJa": "明日はたぶん晴れるでしょう。"
+  },
+  {
+    "id": 112,
+    "level": 4,
+    "en": "especially",
+    "pos": "副詞",
+    "ja": "特に",
+    "exEn": "I like fruit, especially strawberries.",
+    "exJa": "私は果物、特にいちごが好きです。"
+  },
+  {
+    "id": 113,
+    "level": 4,
+    "en": "finally",
+    "pos": "副詞",
+    "ja": "ついに、やっと",
+    "exEn": "We finally reached the top.",
+    "exJa": "私たちはついに頂上に着きました。"
+  },
+  {
+    "id": 114,
+    "level": 4,
+    "en": "suddenly",
+    "pos": "副詞",
+    "ja": "突然、急に",
+    "exEn": "It suddenly started to snow.",
+    "exJa": "突然雪が降り始めました。"
+  },
+  {
+    "id": 115,
+    "level": 4,
+    "en": "recently",
+    "pos": "副詞",
+    "ja": "最近",
+    "exEn": "I have been busy recently.",
+    "exJa": "最近ずっと忙しいです。"
+  },
+  {
+    "id": 116,
+    "level": 4,
+    "en": "quickly",
+    "pos": "副詞",
+    "ja": "すばやく、速く",
+    "exEn": "Time passes very quickly.",
+    "exJa": "時間はとても速く過ぎます。"
+  },
+  {
+    "id": 117,
+    "level": 4,
+    "en": "easily",
+    "pos": "副詞",
+    "ja": "簡単に、たやすく",
+    "exEn": "You can make it easily.",
+    "exJa": "簡単に作ることができます。"
+  },
+  {
+    "id": 118,
+    "level": 4,
+    "en": "almost",
+    "pos": "副詞",
+    "ja": "ほとんど",
+    "exEn": "It is almost nine o'clock.",
+    "exJa": "もうほとんど9時です。"
+  },
+  {
+    "id": 119,
+    "level": 4,
+    "en": "instead",
+    "pos": "副詞",
+    "ja": "その代わりに",
+    "exEn": "Let's walk instead.",
+    "exJa": "代わりに歩きましょう。"
+  },
+  {
+    "id": 120,
+    "level": 4,
+    "en": "abroad",
+    "pos": "副詞",
+    "ja": "海外へ、外国で",
+    "exEn": "He wants to study abroad someday.",
+    "exJa": "彼はいつか海外で勉強したいと思っています。"
+  },
+  {
+    "id": 121,
+    "level": 5,
+    "en": "look forward to",
+    "pos": "熟語",
+    "ja": "〜を楽しみに待つ",
+    "exEn": "I look forward to seeing you.",
+    "exJa": "あなたに会えるのを楽しみにしています。"
+  },
+  {
+    "id": 122,
+    "level": 5,
+    "en": "be interested in",
+    "pos": "熟語",
+    "ja": "〜に興味がある",
+    "exEn": "I am interested in music.",
+    "exJa": "私は音楽に興味があります。"
+  },
+  {
+    "id": 123,
+    "level": 5,
+    "en": "take care of",
+    "pos": "熟語",
+    "ja": "〜の世話をする",
+    "exEn": "She takes care of her little sister.",
+    "exJa": "彼女は妹の世話をしています。"
+  },
+  {
+    "id": 124,
+    "level": 5,
+    "en": "be able to",
+    "pos": "熟語",
+    "ja": "〜することができる",
+    "exEn": "You will be able to swim soon.",
+    "exJa": "すぐに泳げるようになりますよ。"
+  },
+  {
+    "id": 125,
+    "level": 5,
+    "en": "for example",
+    "pos": "熟語",
+    "ja": "たとえば",
+    "exEn": "I like sweets, for example, pudding.",
+    "exJa": "私は甘いもの、たとえばプリンが好きです。"
+  },
+  {
+    "id": 126,
+    "level": 5,
+    "en": "in fact",
+    "pos": "熟語",
+    "ja": "実際は、実は",
+    "exEn": "In fact, he is very kind.",
+    "exJa": "実際、彼はとても親切です。"
+  },
+  {
+    "id": 127,
+    "level": 5,
+    "en": "at first",
+    "pos": "熟語",
+    "ja": "最初は",
+    "exEn": "At first, I was a little shy.",
+    "exJa": "最初は少し恥ずかしかったです。"
+  },
+  {
+    "id": 128,
+    "level": 5,
+    "en": "at last",
+    "pos": "熟語",
+    "ja": "ついに、やっと",
+    "exEn": "At last, the bus arrived.",
+    "exJa": "ついにバスが到着しました。"
+  },
+  {
+    "id": 129,
+    "level": 5,
+    "en": "give up",
+    "pos": "熟語",
+    "ja": "あきらめる",
+    "exEn": "Never give up your dream.",
+    "exJa": "夢をけっしてあきらめないで。"
+  },
+  {
+    "id": 130,
+    "level": 5,
+    "en": "grow up",
+    "pos": "熟語",
+    "ja": "成長する、大人になる",
+    "exEn": "I grew up in Nara.",
+    "exJa": "私は奈良で育ちました。"
+  },
+  {
+    "id": 131,
+    "level": 5,
+    "en": "look for",
+    "pos": "熟語",
+    "ja": "〜を探す",
+    "exEn": "I am looking for my keys.",
+    "exJa": "鍵を探しています。"
+  },
+  {
+    "id": 132,
+    "level": 5,
+    "en": "find out",
+    "pos": "熟語",
+    "ja": "〜を見つけ出す、知る",
+    "exEn": "Let's find out the answer.",
+    "exJa": "答えを調べ出しましょう。"
+  },
+  {
+    "id": 133,
+    "level": 5,
+    "en": "be proud of",
+    "pos": "熟語",
+    "ja": "〜を誇りに思う",
+    "exEn": "We are proud of our school.",
+    "exJa": "私たちは自分たちの学校を誇りに思います。"
+  },
+  {
+    "id": 134,
+    "level": 5,
+    "en": "be made of",
+    "pos": "熟語",
+    "ja": "〜で作られている（材料）",
+    "exEn": "This desk is made of wood.",
+    "exJa": "この机は木で作られています。"
+  },
+  {
+    "id": 135,
+    "level": 5,
+    "en": "be famous for",
+    "pos": "熟語",
+    "ja": "〜で有名である",
+    "exEn": "Nara is famous for its deer.",
+    "exJa": "奈良は鹿で有名です。"
+  },
+  {
+    "id": 136,
+    "level": 5,
+    "en": "be full of",
+    "pos": "熟語",
+    "ja": "〜でいっぱいである",
+    "exEn": "The park was full of people.",
+    "exJa": "公園は人でいっぱいでした。"
+  },
+  {
+    "id": 137,
+    "level": 5,
+    "en": "be different from",
+    "pos": "熟語",
+    "ja": "〜と異なっている",
+    "exEn": "My idea is different from yours.",
+    "exJa": "私の考えはあなたのとは違います。"
+  },
+  {
+    "id": 138,
+    "level": 5,
+    "en": "instead of",
+    "pos": "熟語",
+    "ja": "〜の代わりに",
+    "exEn": "I drank tea instead of juice.",
+    "exJa": "ジュースの代わりに紅茶を飲みました。"
+  },
+  {
+    "id": 139,
+    "level": 5,
+    "en": "because of",
+    "pos": "熟語",
+    "ja": "〜のために、〜のせいで",
+    "exEn": "The game stopped because of the rain.",
+    "exJa": "雨のため試合は中止になりました。"
+  },
+  {
+    "id": 140,
+    "level": 5,
+    "en": "such as",
+    "pos": "熟語",
+    "ja": "たとえば〜のような",
+    "exEn": "I like sports such as tennis and soccer.",
+    "exJa": "テニスやサッカーのようなスポーツが好きです。"
+  },
+  {
+    "id": 141,
+    "level": 5,
+    "en": "each other",
+    "pos": "熟語",
+    "ja": "お互いに",
+    "exEn": "We help each other every day.",
+    "exJa": "私たちは毎日お互いに助け合っています。"
+  },
+  {
+    "id": 142,
+    "level": 5,
+    "en": "in front of",
+    "pos": "熟語",
+    "ja": "〜の前に",
+    "exEn": "Let's meet in front of the station.",
+    "exJa": "駅の前で会いましょう。"
+  },
+  {
+    "id": 143,
+    "level": 5,
+    "en": "take part in",
+    "pos": "熟語",
+    "ja": "〜に参加する",
+    "exEn": "I took part in the speech contest.",
+    "exJa": "スピーチコンテストに参加しました。"
+  },
+  {
+    "id": 144,
+    "level": 5,
+    "en": "come true",
+    "pos": "熟語",
+    "ja": "実現する、かなう",
+    "exEn": "I hope your dream will come true.",
+    "exJa": "あなたの夢がかなうことを願っています。"
+  },
+  {
+    "id": 145,
+    "level": 5,
+    "en": "a lot of",
+    "pos": "熟語",
+    "ja": "たくさんの",
+    "exEn": "She has a lot of books.",
+    "exJa": "彼女はたくさんの本を持っています。"
+  },
+  {
+    "id": 146,
+    "level": 5,
+    "en": "get along with",
+    "pos": "熟語",
+    "ja": "〜と仲良くやっていく",
+    "exEn": "I get along with my classmates.",
+    "exJa": "クラスメートと仲良くやっています。"
+  },
+  {
+    "id": 147,
+    "level": 5,
+    "en": "turn on",
+    "pos": "熟語",
+    "ja": "（電気などを）つける",
+    "exEn": "Please turn on the light.",
+    "exJa": "電気をつけてください。"
+  },
+  {
+    "id": 148,
+    "level": 5,
+    "en": "turn off",
+    "pos": "熟語",
+    "ja": "（電気などを）消す",
+    "exEn": "Don't forget to turn off the TV.",
+    "exJa": "テレビを消すのを忘れないで。"
+  },
+  {
+    "id": 149,
+    "level": 5,
+    "en": "pick up",
+    "pos": "熟語",
+    "ja": "〜を拾う、迎えに行く",
+    "exEn": "He picked up the trash in the park.",
+    "exJa": "彼は公園のごみを拾いました。"
+  },
+  {
+    "id": 150,
+    "level": 5,
+    "en": "all over the world",
+    "pos": "熟語",
+    "ja": "世界中で",
+    "exEn": "This character is loved all over the world.",
+    "exJa": "このキャラクターは世界中で愛されています。"
+  }
+];
+
+    /* ============================================================
+       2. やさしいセリフ集
+       ============================================================ */
+    const MESSAGES = {
+      home: [
+        "きょうも むりせず ごゆるりと やってみよっか〜 🥞",
+        "まずは Lv.1 から のんびり 始めるのも いいよね〜 🍯",
+        "1にち 5もんだけでも すっごく えらいんだよ〜 🍡",
+        "すきなレベルを えらんで ぽちっと やってみよ〜 ☁️"
+      ],
+      normal: [
+        "この たんごの いみ、わかるかな〜？",
+        "あせらなくて いいからね〜 ゆっくり選んでね",
+        "ピンときたのを ポンッと おしてみよ〜"
+      ],
+      correct: [
+        "すごいね〜！ ばっちりだよ 🥞✨",
+        "おお〜っ！ さすがだね〜 🍯",
+        "せいかい〜！ ごほうびに ホットケーキたべよっか",
+        "いい調子だよ〜！ その調子でのんびりいこ〜 🌟"
+      ],
+      wrong: [
+        "まぁまぁ、ごゆるりと〜 🍓 つぎで 覚えられたらOK！",
+        "おしいっ！ いま 見られたから もうだいじょうぶだよ〜",
+        "どんまいだよ〜 🍡 にがて帳に メモしておいたよ",
+        "むずかしいよね〜。ゆっくり 覚えていこっか ☁️"
+      ]
+    };
+
+    /* デフォルト表示用のシンプルなオリジナルくまSVG（公式画像は一切含みません） */
+    function getDefaultSvg(type) {
+      const face = {
+        normal:  `<circle cx="38" cy="48" r="3.5" fill="#4A2E1B"/><circle cx="62" cy="48" r="3.5" fill="#4A2E1B"/><ellipse cx="50" cy="57" rx="11" ry="8" fill="#FFF8E7"/><circle cx="50" cy="54" r="2.8" fill="#4A2E1B"/><path d="M46 59 Q50 62 54 59" stroke="#4A2E1B" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+        correct: `<path d="M34 48 Q38 43 42 48" stroke="#4A2E1B" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M58 48 Q62 43 66 48" stroke="#4A2E1B" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="31" cy="55" r="4.5" fill="#FFB3C1" opacity="0.75"/><circle cx="69" cy="55" r="4.5" fill="#FFB3C1" opacity="0.75"/><ellipse cx="50" cy="57" rx="11" ry="8" fill="#FFF8E7"/><circle cx="50" cy="54" r="2.8" fill="#4A2E1B"/><path d="M45 58 Q50 64 55 58" stroke="#4A2E1B" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
+        wrong:   `<circle cx="38" cy="49" r="3.2" fill="#4A2E1B"/><circle cx="62" cy="49" r="3.2" fill="#4A2E1B"/><ellipse cx="50" cy="58" rx="11" ry="8" fill="#FFF8E7"/><circle cx="50" cy="55" r="2.6" fill="#4A2E1B"/><path d="M46 61 Q50 59 54 61" stroke="#4A2E1B" stroke-width="2" fill="none" stroke-linecap="round"/><text x="72" y="34" font-size="14">💧</text>`
+      }[type] || "";
+      return `
+        <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" fill="#FFF8E7"/>
+          <circle cx="27" cy="29" r="12" fill="#B57A4A"/>
+          <circle cx="27" cy="29" r="6.5" fill="#F7C948"/>
+          <circle cx="73" cy="29" r="12" fill="#B57A4A"/>
+          <circle cx="73" cy="29" r="6.5" fill="#F7C948"/>
+          <ellipse cx="50" cy="54" rx="31" ry="27" fill="#B57A4A"/>
+          ${face}
+        </svg>
+      `;
+    }
+
+    /* ============================================================
+       3. IndexedDB（画像ローカル保存）
+       ============================================================ */
+    const DB_NAME = "GoyururiVocabDB";
+    const DB_STORE = "images";
+    const customImages = { normal: null, correct: null, wrong: null };
+
+    function openImageDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveImageToDB(slot, dataUrl) {
+      const db = await openImageDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).put(dataUrl, slot);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function deleteImageFromDB(slot) {
+      const db = await openImageDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).delete(slot);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function loadAllImagesFromDB() {
+      try {
+        const db = await openImageDB();
+        for (const slot of ["normal", "correct", "wrong"]) {
+          const val = await new Promise((resolve) => {
+            const tx = db.transaction(DB_STORE, "readonly");
+            const req = tx.objectStore(DB_STORE).get(slot);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          });
+          customImages[slot] = val;
+        }
+      } catch (e) {
+        console.warn("IndexedDB load error:", e);
+      }
+    }
+
+    function resizeImageFile(file, maxSize = 400) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > maxSize) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            } else if (h >= w && h > maxSize) {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.85));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderCharacter(containerEl, type, animate = false) {
+      if (!containerEl) return;
+      const src = customImages[type] || customImages.normal;
+      if (src) {
+        containerEl.innerHTML = `<img src="${src}" alt="キャラクター" />`;
+      } else {
+        containerEl.innerHTML = getDefaultSvg(type);
+      }
+      if (animate) {
+        containerEl.classList.remove("bounce");
+        void containerEl.offsetWidth;
+        containerEl.classList.add("bounce");
+      }
+    }
+
+    function refreshSettingPreviews() {
+      ["normal", "correct", "wrong"].forEach((slot) => {
+        const el = document.getElementById(`preview-${slot}`);
+        if (!el) return;
+        if (customImages[slot]) {
+          el.innerHTML = `<img src="${customImages[slot]}" alt="${slot}" />`;
+        } else {
+          el.innerHTML = getDefaultSvg(slot);
+        }
+      });
+    }
+
+    /* ============================================================
+       4. 学習データの保存（localStorage）
+       ============================================================ */
+    const STORAGE_KEY = "goyururi_vocab_progress_v2";
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            snacks: parsed.snacks || 0,
+            streak: parsed.streak || 0,
+            lastStudyDate: parsed.lastStudyDate || null,
+            weakIds: Array.isArray(parsed.weakIds) ? parsed.weakIds : [],
+            masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
+            selectedLevel: parsed.selectedLevel || "1",
+            autoSpeak: parsed.autoSpeak !== undefined ? parsed.autoSpeak : true
+          };
+        }
+      } catch (e) {}
+      return {
+        snacks: 0,
+        streak: 0,
+        lastStudyDate: null,
+        weakIds: [],
+        masteredIds: [],
+        selectedLevel: "1",
+        autoSpeak: true
+      };
+    }
+
+    let progress = loadProgress();
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {}
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function recordStudyCompletion() {
+      const today = getTodayStr();
+      if (progress.lastStudyDate !== today) {
+        if (progress.lastStudyDate) {
+          const prev = new Date(progress.lastStudyDate + "T00:00:00");
+          const curr = new Date(today + "T00:00:00");
+          const diffDays = Math.round((curr - prev) / (1000 * 60 * 60 * 24));
+          progress.streak = (diffDays === 1) ? (progress.streak + 1) : 1;
+        } else {
+          progress.streak = 1;
+        }
+        progress.lastStudyDate = today;
+      }
+      progress.snacks += 1;
+      saveProgress();
+    }
+
+    /* ============================================================
+       5. 音声読み上げ（Web Speech API - iOS Safari対応）
+       ============================================================ */
+    let cachedEnglishVoice = null;
+
+    function pickEnglishVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return null;
+      return (
+        voices.find(v => v.lang === "en-US" && /Samantha|Ava|Allison|Google US English/i.test(v.name)) ||
+        voices.find(v => v.lang === "en-US") ||
+        voices.find(v => v.lang && v.lang.startsWith("en")) ||
+        null
+      );
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        cachedEnglishVoice = pickEnglishVoice();
+      };
+    }
+
+    function speakWord(text, rate = 0.95) {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = rate;
+        if (!cachedEnglishVoice) cachedEnglishVoice = pickEnglishVoice();
+        if (cachedEnglishVoice) utter.voice = cachedEnglishVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        console.warn("Speech error:", e);
+      }
+    }
+
+    /* ============================================================
+       6. レベル別フィルタリング ＆ クイズ状態管理
+       ============================================================ */
+    let currentWordListFilter = "all";
+    let quizState = {
+      mode: "5",
+      levelId: "1",
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      mistakes: [],
+      answered: false
+    };
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getWordsByLevel(levelId) {
+      if (levelId === "all") return WORDS;
+      const num = Number(levelId);
+      return WORDS.filter(w => w.level === num);
+    }
+
+    function getLevelMeta(levelId) {
+      return LEVELS.find(l => l.id === String(levelId)) || LEVELS[0];
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+      window.scrollTo(0, 0);
+    }
+
+    function renderLevelGrid() {
+      const grid = document.getElementById("levelGrid");
+      grid.innerHTML = "";
+      LEVELS.forEach(lv => {
+        const lvWords = getWordsByLevel(lv.id);
+        const masteredCount = lvWords.filter(w => progress.masteredIds.includes(w.id)).length;
+        const pct = Math.round((masteredCount / lvWords.length) * 100);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "level-chip" + (progress.selectedLevel === lv.id ? " selected" : "");
+        btn.innerHTML = `
+          <div class="level-chip-top">
+            <span>${lv.badge}</span>
+            <span>${masteredCount}/${lvWords.length}</span>
+          </div>
+          <div class="level-chip-title">${lv.title}</div>
+          <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
+        `;
+        btn.addEventListener("click", () => {
+          progress.selectedLevel = lv.id;
+          saveProgress();
+          updateHomeUI();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateHomeUI() {
+      document.getElementById("statSnacks").textContent = progress.snacks;
+      document.getElementById("statStreak").textContent = progress.streak;
+      document.getElementById("statMastered").textContent = progress.masteredIds.length;
+      document.getElementById("weakCountBadge").textContent = progress.weakIds.length;
+      document.getElementById("startWeakBtn").disabled = progress.weakIds.length === 0;
+      document.getElementById("homeMessage").textContent = pickRandom(MESSAGES.home);
+      renderCharacter(document.getElementById("homeCharaWrap"), "normal");
+
+      renderLevelGrid();
+
+      const meta = getLevelMeta(progress.selectedLevel);
+      const count = getWordsByLevel(progress.selectedLevel).length;
+      document.getElementById("selectedScopeBanner").textContent =
+        `えらんでいる範囲：${meta.badge} ${meta.title}（${count}ご）`;
+    }
+
+    function startQuiz(mode) {
+      quizState.mode = mode;
+      quizState.levelId = progress.selectedLevel;
+      let pool = [];
+
+      if (mode === "weak") {
+        pool = WORDS.filter(w => progress.weakIds.includes(w.id));
+        pool = shuffle(pool).slice(0, 10);
+      } else {
+        const count = mode === "10" ? 10 : 5;
+        const scopedWords = getWordsByLevel(progress.selectedLevel);
+        // まだ覚えていない単語を優先しつつランダム出題
+        const unmastered = shuffle(scopedWords.filter(w => !progress.masteredIds.includes(w.id)));
+        const mastered = shuffle(scopedWords.filter(w => progress.masteredIds.includes(w.id)));
+        pool = [...unmastered, ...mastered].slice(0, Math.min(count, scopedWords.length));
+        pool = shuffle(pool);
+      }
+      if (pool.length === 0) return;
+
+      quizState.questions = pool;
+      quizState.currentIndex = 0;
+      quizState.score = 0;
+      quizState.mistakes = [];
+      quizState.answered = false;
+
+      showScreen("screen-quiz");
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const q = quizState.questions[quizState.currentIndex];
+      const total = quizState.questions.length;
+      quizState.answered = false;
+
+      // Progress
+      document.getElementById("progressText").textContent = `${quizState.currentIndex + 1} / ${total}`;
+      document.getElementById("progressFill").style.width = `${(quizState.currentIndex / total) * 100}%`;
+
+      // Character & message
+      renderCharacter(document.getElementById("quizCharaWrap"), "normal");
+      document.getElementById("quizMessage").textContent = pickRandom(MESSAGES.normal);
+
+      // Word card
+      const lvMeta = getLevelMeta(q.level);
+      document.getElementById("wordLevelBadge").textContent = lvMeta.short;
+      document.getElementById("wordPos").textContent = q.pos;
+      document.getElementById("wordText").textContent = q.en;
+
+      // なるべく同じレベル（同じ品詞系統）から不正解の選択肢を作る
+      let sameLevelPool = WORDS.filter(w => w.id !== q.id && w.level === q.level);
+      if (sameLevelPool.length < 3) {
+        sameLevelPool = WORDS.filter(w => w.id !== q.id);
+      }
+      const distractors = shuffle(sameLevelPool).slice(0, 3);
+      const options = shuffle([q, ...distractors]);
+
+      const choicesEl = document.getElementById("choicesList");
+      choicesEl.innerHTML = "";
+      options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.dataset.id = opt.id;
+        btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${opt.ja}</span>`;
+        btn.addEventListener("click", () => handleAnswer(opt, btn));
+        choicesEl.appendChild(btn);
+      });
+
+      document.getElementById("feedbackPanel").classList.remove("show");
+
+      if (progress.autoSpeak) {
+        speakWord(q.en, 0.95);
+      }
+    }
+
+    function handleAnswer(selectedOpt, clickedBtn) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+
+      const q = quizState.questions[quizState.currentIndex];
+      const isCorrect = selectedOpt.id === q.id;
+      const allBtns = document.querySelectorAll("#choicesList .choice-btn");
+
+      allBtns.forEach(btn => {
+        btn.disabled = true;
+        if (Number(btn.dataset.id) === q.id) {
+          btn.classList.add("correct");
+        }
+      });
+
+      if (isCorrect) {
+        quizState.score += 1;
+        progress.weakIds = progress.weakIds.filter(id => id !== q.id);
+        if (!progress.masteredIds.includes(q.id)) {
+          progress.masteredIds.push(q.id);
+        }
+        saveProgress();
+        renderCharacter(document.getElementById("quizCharaWrap"), "correct", true);
+        document.getElementById("quizMessage").textContent = pickRandom(MESSAGES.correct);
+      } else {
+        clickedBtn.classList.add("wrong");
+        quizState.mistakes.push(q);
+        if (!progress.weakIds.includes(q.id)) {
+          progress.weakIds.push(q.id);
+        }
+        progress.masteredIds = progress.masteredIds.filter(id => id !== q.id);
+        saveProgress();
+        renderCharacter(document.getElementById("quizCharaWrap"), "wrong", true);
+        document.getElementById("quizMessage").textContent = pickRandom(MESSAGES.wrong);
+      }
+
+      document.getElementById("exampleEn").textContent = `例）${q.exEn}`;
+      document.getElementById("exampleJa").textContent = q.exJa;
+      const isLast = quizState.currentIndex === quizState.questions.length - 1;
+      document.getElementById("nextQuestionBtn").textContent = isLast ? "けっかを見る 🎉" : "つぎへ ▶";
+      document.getElementById("feedbackPanel").classList.add("show");
+    }
+
+    function showResult() {
+      recordStudyCompletion();
+      const total = quizState.questions.length;
+      const score = quizState.score;
+
+      const scopeName = quizState.mode === "weak"
+        ? "🎀 にがてふくしゅう"
+        : `${getLevelMeta(quizState.levelId).badge} ${getLevelMeta(quizState.levelId).title}`;
+      document.getElementById("resultScopeLabel").textContent = `${scopeName} の けっか`;
+      document.getElementById("resultScoreText").textContent = `${score} / ${total}`;
+
+      const isPerfect = score === total;
+      renderCharacter(document.getElementById("resultCharaWrap"), isPerfect ? "correct" : "normal", true);
+
+      if (isPerfect) {
+        document.getElementById("resultMessage").textContent = "ぜんもん せいかい〜！！ すごすぎるよ〜 🥞✨";
+        document.getElementById("resultRewardText").textContent = "🥞 とくせいホットケーキを 1こ ゲット！";
+      } else if (score >= Math.ceil(total * 0.6)) {
+        document.getElementById("resultMessage").textContent = "よく がんばったね〜！ いっしょに おやつ食べよっか 🍡";
+        document.getElementById("resultRewardText").textContent = "🥞 ホットケーキを 1こ ゲット！";
+      } else {
+        document.getElementById("resultMessage").textContent = "さいごまで やりきって えらいっ！ 少しずつで いいんだよ〜 ☁️";
+        document.getElementById("resultRewardText").textContent = "🥞 がんばりホットケーキを 1こ ゲット！";
+      }
+
+      const mistakesArea = document.getElementById("resultMistakesArea");
+      const mistakesList = document.getElementById("resultMistakesList");
+      if (quizState.mistakes.length > 0) {
+        mistakesArea.style.display = "block";
+        mistakesList.innerHTML = "";
+        quizState.mistakes.forEach(w => {
+          const div = document.createElement("div");
+          div.className = "review-item";
+          div.innerHTML = `
+            <div><strong>${w.en}</strong><br><span style="font-size:0.82rem;color:var(--brown-main);">${w.ja}</span></div>
+            <button type="button" class="audio-btn" style="padding:6px 12px;font-size:0.82rem;">🔊</button>
+          `;
+          div.querySelector("button").addEventListener("click", () => speakWord(w.en, 0.9));
+          mistakesList.appendChild(div);
+        });
+      } else {
+        mistakesArea.style.display = "none";
+      }
+
+      showScreen("screen-result");
+    }
+
+    function renderWordListTabs() {
+      const tabsEl = document.getElementById("wordListFilterTabs");
+      const tabDefs = [
+        { id: "all",  label: "ぜんぶ (150)" },
+        { id: "1",    label: "Lv.1 きそ" },
+        { id: "2",    label: "Lv.2 動詞" },
+        { id: "3",    label: "Lv.3 名詞" },
+        { id: "4",    label: "Lv.4 形容・副" },
+        { id: "5",    label: "Lv.5 熟語" },
+        { id: "weak", label: `🎀 にがて (${progress.weakIds.length})` }
+      ];
+      tabsEl.innerHTML = "";
+      tabDefs.forEach(t => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-tab" + (currentWordListFilter === t.id ? " active" : "");
+        btn.textContent = t.label;
+        btn.addEventListener("click", () => {
+          currentWordListFilter = t.id;
+          renderWordListTabs();
+          renderWordList();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderWordList() {
+      const container = document.getElementById("wordListContainer");
+      container.innerHTML = "";
+      let list = WORDS;
+      if (currentWordListFilter === "weak") {
+        list = WORDS.filter(w => progress.weakIds.includes(w.id));
+      } else if (currentWordListFilter !== "all") {
+        list = getWordsByLevel(currentWordListFilter);
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--brown-main);font-weight:700;">にがてな たんごは いま 0ご だよ〜 ✨</div>`;
+        return;
+      }
+
+      list.forEach(w => {
+        const isWeak = progress.weakIds.includes(w.id);
+        const isMastered = progress.masteredIds.includes(w.id);
+        const item = document.createElement("div");
+        item.className = "wordlist-item";
+        item.innerHTML = `
+          <div class="wordlist-left">
+            <div class="wordlist-en">
+              <span>${w.en}</span>
+              <span style="font-size:0.72rem;color:var(--brown-light);font-weight:700;">Lv.${w.level} ${w.pos}</span>
+              ${isWeak ? '<span class="weak-tag">にがて</span>' : ''}
+              ${isMastered ? '<span class="mastered-tag">おぼえた</span>' : ''}
+            </div>
+            <div class="wordlist-ja">${w.ja}</div>
+          </div>
+          <button type="button" class="audio-btn" style="padding:8px 12px;">🔊</button>
+        `;
+        item.querySelector("button").addEventListener("click", () => speakWord(w.en, 0.92));
+        container.appendChild(item);
+      });
+    }
+
+    /* ============================================================
+       7. イベント登録・初期化
+       ============================================================ */
+    document.getElementById("start5Btn").addEventListener("click", () => startQuiz("5"));
+    document.getElementById("start10Btn").addEventListener("click", () => startQuiz("10"));
+    document.getElementById("startWeakBtn").addEventListener("click", () => startQuiz("weak"));
+
+    document.getElementById("openWordListBtn").addEventListener("click", () => {
+      currentWordListFilter = progress.selectedLevel;
+      renderWordListTabs();
+      renderWordList();
+      showScreen("screen-wordlist");
+    });
+
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      refreshSettingPreviews();
+      document.getElementById("autoSpeakToggle").checked = progress.autoSpeak;
+      showScreen("screen-settings");
+    });
+
+    document.getElementById("quitQuizBtn").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      updateHomeUI();
+      showScreen("screen-home");
+    });
+
+    document.getElementById("backHomeFromListBtn").addEventListener("click", () => {
+      updateHomeUI();
+      showScreen("screen-home");
+    });
+
+    document.getElementById("backHomeFromSettingsBtn").addEventListener("click", () => {
+      updateHomeUI();
+      showScreen("screen-home");
+    });
+
+    document.getElementById("backHomeFromResultBtn").addEventListener("click", () => {
+      updateHomeUI();
+      showScreen("screen-home");
+    });
+
+    document.getElementById("retryBtn").addEventListener("click", () => {
+      const mode = (quizState.mode === "weak" && progress.weakIds.length === 0) ? "5" : quizState.mode;
+      startQuiz(mode);
+    });
+
+    document.getElementById("speakNormalBtn").addEventListener("click", () => {
+      const q = quizState.questions[quizState.currentIndex];
+      if (q) speakWord(q.en, 0.95);
+    });
+
+    document.getElementById("speakSlowBtn").addEventListener("click", () => {
+      const q = quizState.questions[quizState.currentIndex];
+      if (q) speakWord(q.en, 0.65);
+    });
+
+    document.getElementById("nextQuestionBtn").addEventListener("click", () => {
+      if (quizState.currentIndex + 1 < quizState.questions.length) {
+        quizState.currentIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        document.getElementById("progressFill").style.width = "100%";
+        showResult();
+      }
+    });
+
+    /* 画像アップロード（IndexedDBへローカル保存） */
+    document.querySelectorAll('input[type="file"][data-slot]').forEach((input) => {
+      input.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const slot = input.dataset.slot;
+        try {
+          const resizedDataUrl = await resizeImageFile(file, 400);
+          await saveImageToDB(slot, resizedDataUrl);
+          customImages[slot] = resizedDataUrl;
+          refreshSettingPreviews();
+        } catch (err) {
+          alert("画像の読み込みに失敗しました。別の写真でお試しください。");
+        } finally {
+          input.value = "";
+        }
+      });
+    });
+
+    /* 画像リセット */
+    document.querySelectorAll("button[data-reset]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const slot = btn.dataset.reset;
+        await deleteImageFromDB(slot);
+        customImages[slot] = null;
+        refreshSettingPreviews();
+      });
+    });
+
+    /* 自動読み上げトグル */
+    document.getElementById("autoSpeakToggle").addEventListener("change", (e) => {
+      progress.autoSpeak = e.target.checked;
+      saveProgress();
+    });
+
+    /* 学習データリセット */
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      if (confirm("あつめたおやつ、連続日数、おぼえた単語、にがて帳をリセットしますか？（きせかえ画像はそのまま残ります）")) {
+        progress = {
+          snacks: 0,
+          streak: 0,
+          lastStudyDate: null,
+          weakIds: [],
+          masteredIds: [],
+          selectedLevel: progress.selectedLevel,
+          autoSpeak: progress.autoSpeak
+        };
+        saveProgress();
+        alert("学習きろくをリセットしました。");
+      }
+    });
+
+    /* アプリ起動 */
+    (async function init() {
+      await loadAllImagesFromDB();
+      updateHomeUI();
+    })();
+  </script>
+</body>
+</html>
